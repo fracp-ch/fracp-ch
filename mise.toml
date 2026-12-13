@@ -10,4 +10,4 @@ run = "bin/upgrade"
 
 [tasks.ci]
 description = "Build the site"
-run = "bundle exec middleman build"
+run = "bundle exec middleman build && ruby bin/check-home-cards"

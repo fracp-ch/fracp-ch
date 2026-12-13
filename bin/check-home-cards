@@ -1,0 +1,22 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Guards the home-page cards. Tilt 2.9+ compiles .html.erb with an engine that
+# does not set __in_erb_template, and block `link_to` then drops its <a> tag
+# while leaving the inner markup in place. config.rb pins .html.erb back to
+# Middleman's ERB template; this fails the build if that regresses.
+
+root = File.expand_path("..", __dir__)
+html = File.read(File.join(root, "build/index.html"))
+
+cards = html.scan(%r{<a href="[^"]*" class="feature-card">.*?</a>}m)
+
+abort "expected 3 <a class=\"feature-card\"> links in build/index.html, found #{cards.size}" unless cards.size == 3
+
+cards.each do |card|
+  next if card.include?('class="feature-card-image"') && card.include?('class="feature-card-content"')
+
+  abort "a feature-card link is missing its image or text"
+end
+
+abort "layout logo link missing from build/index.html" unless html.include?('<a href="/" class="logo">')

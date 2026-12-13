@@ -28,7 +28,7 @@ jobs:
           bundler-cache: true
 
       - name: Build site with Middleman
-        run: bundle exec middleman build
+        run: bundle exec middleman build && ruby bin/check-home-cards
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
