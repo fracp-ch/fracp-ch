@@ -46,7 +46,7 @@ Start the development server with live reload:
 bundle exec middleman server
 ```
 
-The site will be available at http://localhost:4567. With mise's dev proxy, just open https://fracp.dev.thibaud.gg.
+The site will be available at http://localhost:4567. With pitchfork's dev proxy (optional), open https://fracp.<proxy tld> (`localhost` by default).
 
 ## Build the Site
 
