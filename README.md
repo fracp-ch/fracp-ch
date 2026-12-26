@@ -6,7 +6,7 @@ Built with [Middleman](https://middlemanapp.com/).
 
 ## Prerequisites
 
-- Ruby 4.0+
+- Ruby 4.1+
 
 ## Project Structure
 
@@ -40,7 +40,7 @@ bundle install
 
 ## Local Development
 
-Start the development server with live reload:
+Start the development server:
 
 ```bash
 bundle exec middleman server

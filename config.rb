@@ -1,14 +1,6 @@
 # Middleman Configuration
 # https://middlemanapp.com/basics/configure/
 
-# Activate and configure extensions
-# On the HTTPS dev URL (mise.toml), browsers only allow a plain WebSocket to loopback.
-if ENV['WEB_PORT']
-  activate :livereload, host: '127.0.0.1', port: ENV['WEB_PORT'].to_i + 10_000
-else
-  activate :livereload
-end
-
 # Tilt 2.9+ registers ".html.erb" as its own extension, so pages no longer
 # fall through to the ".erb" template Middleman installs. That template sets
 # __in_erb_template, which block helpers need in order to emit their tags.
